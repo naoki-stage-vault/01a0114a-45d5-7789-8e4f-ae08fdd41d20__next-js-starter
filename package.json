@@ -12,6 +12,7 @@
     "build": "node scripts/build.mjs",
     "build:next": "next build",
     "build:extension": "node scripts/build-extension.mjs",
+    "build:overlay-css": "tailwindcss -i public/css/tailwind.input.css -o public/css/tailwind.css --minify",
     "start": "next start",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
@@ -30,22 +31,25 @@
     "react-dom": "19.2.8"
   },
   "devDependencies": {
-    "@playwright/test": "^1.62.1",
+    "@playwright/test": "^1.52.0",
+    "@tailwindcss/cli": "^4",
     "@tailwindcss/postcss": "^4",
-    "@types/chrome": "^0.2.6",
+    "@types/chrome": "^0.0.306",
     "@types/diff-match-patch": "^1.0.36",
     "@types/node": "^20",
+    "@types/pngjs": "^6.0.5",
     "@types/react": "^19",
     "@types/react-dom": "^19",
-    "esbuild": "^0.28.2",
+    "esbuild": "^0.25.0",
     "eslint": "^9",
     "eslint-config-next": "16.3.1",
-    "fake-indexeddb": "^6.2.5",
+    "fake-indexeddb": "^6.0.0",
     "husky": "^9.1.7",
-    "lint-staged": "^15.5.2",
-    "prettier": "^3.9.6",
+    "lint-staged": "^15.4.3",
+    "pngjs": "^7.0.0",
+    "prettier": "^3.5.3",
     "tailwindcss": "^4",
     "typescript": "^5",
-    "vitest": "^4.1.10"
+    "vitest": "^3.1.0"
   }
 }

@@ -1,0 +1,12 @@
+@import "tailwindcss";
+
+/* REdefined overlay styles: compiled with the Tailwind CLI into
+   public/css/tailwind.css and injected into the Shadow DOM via
+   adoptedStyleSheets. The shadow root scopes all rules, so nothing here
+   leaks into the host page. */
+
+@source "../../src";
+
+:host {
+  all: initial;
+}

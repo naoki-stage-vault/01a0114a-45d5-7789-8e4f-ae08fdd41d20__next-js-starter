@@ -1,0 +1,10 @@
+{
+  "extName": "REdefined",
+  "extDescription": "Convierte texto seleccionado en un prompt claro y estructurado usando un LLM.",
+  "menuMode_structured": "Prompt estructurado",
+  "menuMode_concise": "Versión concisa",
+  "menuMode_expand": "Expandir con más contexto",
+  "menuMode_code": "Código / depuración",
+  "menuMode_ticket": "Ticket",
+  "menuOptions": "Opciones de REdefined…"
+}

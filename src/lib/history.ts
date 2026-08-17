@@ -32,11 +32,18 @@ export function newHistoryEntry(input: {
   refined: string;
   url: string;
   title: string;
+  /** Optional timestamp override (tests). Defaults to Date.now(). */
+  ts?: number;
 }): HistoryEntry {
   return {
     id: `${Date.now()}-${Math.random().toString(36).slice(2, 10)}`,
-    ts: Date.now(),
-    ...input,
+    ts: input.ts ?? Date.now(),
+    mode: input.mode,
+    provider: input.provider,
+    original: input.original,
+    refined: input.refined,
+    url: input.url,
+    title: input.title,
   };
 }
 
@@ -69,6 +76,9 @@ export async function getAllHistory(limit = 50): Promise<HistoryEntry[]> {
         out.push(cursor.value as HistoryEntry);
         cursor.continue();
       } else {
+        // Entries can share the same millisecond timestamp; break ties by id
+        // so ordering is deterministic.
+        out.sort((a, b) => (b.ts - a.ts) || (a.id < b.id ? 1 : -1));
         resolve(out);
       }
     };
