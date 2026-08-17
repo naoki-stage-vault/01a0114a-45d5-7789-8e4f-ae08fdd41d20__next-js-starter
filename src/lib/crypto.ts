@@ -27,9 +27,9 @@ function toBase64(bytes: Uint8Array): string {
   return btoa(bin);
 }
 
-function fromBase64(b64: string): Uint8Array {
+function fromBase64(b64: string): Uint8Array<ArrayBuffer> {
   const bin = atob(b64);
-  const bytes = new Uint8Array(bin.length);
+  const bytes = new Uint8Array(new ArrayBuffer(bin.length));
   for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
   return bytes;
 }
@@ -53,13 +53,9 @@ async function deriveKey(secret: string): Promise<{ key: CryptoKey; salt: Uint8A
   const saltHex = (await sha256Hex(secret)).slice(0, 32); // 16 bytes, derived from secret
   const salt = new Uint8Array(16);
   for (let i = 0; i < 16; i++) salt[i] = parseInt(saltHex.slice(i * 2, i * 2 + 2), 16);
-  const keyMaterial = await crypto.subtle.importKey(
-    "raw",
-    enc.encode(secret),
-    "PBKDF2",
-    false,
-    ["deriveKey"],
-  );
+  const keyMaterial = await crypto.subtle.importKey("raw", enc.encode(secret), "PBKDF2", false, [
+    "deriveKey",
+  ]);
   const key = await crypto.subtle.deriveKey(
     { name: "PBKDF2", salt, iterations: 310_000, hash: "SHA-256" },
     keyMaterial,
