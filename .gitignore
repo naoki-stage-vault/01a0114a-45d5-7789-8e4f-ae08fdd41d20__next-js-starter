@@ -20,6 +20,13 @@
 # production
 /build
 
+# extension build output (assembled Chrome MV3 package)
+/dist/
+
+# playwright
+/test-results/
+/playwright-report/
+
 # misc
 .DS_Store
 *.pem

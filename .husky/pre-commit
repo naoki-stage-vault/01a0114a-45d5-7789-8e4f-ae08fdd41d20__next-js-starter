@@ -1,0 +1,4 @@
+#!/usr/bin/env sh
+# Pre-commit hook: format + lint staged files, then run the unit test suite.
+npx lint-staged
+npx vitest run
